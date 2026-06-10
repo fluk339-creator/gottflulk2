@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prémiová Fotogalerie</title>
+    <style>
+        /* Reset a základní styly */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a; /* Moderní tmavé pozadí */
+            color: #f8fafc;
+            line-height: 1.6;
+            padding-bottom: 0;
+        }
+
+        /* Hlavička */
+        header {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Hlavní obsah */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .gallery-section {
+            margin-bottom: 5rem;
+        }
+
+        .gallery-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Podtržení nadpisu */
+        .gallery-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 4px;
+            background: #38bdf8;
+            border-radius: 2px;
+        }
+
+        /* Grid Mřížka */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Karta s fotkou */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 250px;
+            background-color: #1e293b;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Popisek fotky (Overlay) */
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .photo-overlay span {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hover efekty */
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .photo-overlay span {
+            transform: translateY(0);
+        }
+
+        /* Oddělovač sekcí */
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.3) 50%, rgba(56, 189, 248, 0) 100%);
+            margin-bottom: 5rem;
+        }
+
+        /* Patička */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: #0b0f19;
+            color: #64748b;
+            font-size: 1rem;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Exkluzivní Fotogalerie</h1>
+        <p>Prohlédněte si 30 pečlivě vybraných momentů rozdělených do dvou podmanivých žánrů.</p>
+    </header>
+
+    <main class="gallery-container">
+        
+        <section class="gallery-section">
+            <h2>Příroda</h2>
+            <div class="grid-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80" alt="Horský masiv">
+                    <div class="photo-overlay"><span>Horský masiv</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80" alt="Lesní stezka">
+                    <div class="photo-overlay"><span>Lesní stezka</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1472214222541-d510753a8707?auto=format&fit=crop&w=600&q=80" alt="Západ slunce">
+                    <div class="photo-overlay"><span>Západ slunce</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80" alt="Zelené údolí">
+                    <div class="photo-overlay"><span>Zelené údolí</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80" alt="Sluneční paprsky">
+                    <div class="photo-overlay"><span>Sluneční paprsky</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" alt="Ranní mlha">
+                    <div class="photo-overlay"><span>Ranní mlha</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Exotická pláž">
+                    <div class="photo-overlay"><span>Exotická pláž</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=600&q=80" alt="Divoká divočina">
+                    <div class="photo-overlay"><span>Divoká divočina</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=600&q=80" alt="Oceán a pobřeží">
+                    <div class="photo-overlay"><span>Oceán a pobřeží</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" alt="Horská jezera">
+                    <div class="photo-overlay"><span>Horská jezera</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80" alt="Starý strom">
+                    <div class="photo-overlay"><span>Starý strom</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=600&q=80" alt="Divoký lev">
+                    <div class="photo-overlay"><span>Divoký lev</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Národní park">
+                    <div class="photo-overlay"><span>Národní park</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="Hvězdná obloha">
+                    <div class="photo-overlay"><span>Hvězdná obloha</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1433832597026-607b90243611?auto=format&fit=crop&w=600&q=80" alt="Podzimní řeka">
+                    <div class="photo-overlay"><span>Podzimní řeka</span></div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="gallery-section">
+            <h2>Architektura</h2>
+            <div class="grid-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Skleněný mrakodrap">
+                    <div class="photo-overlay"><span>Skleněný mrakodrap</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470075801209-17f9ec0cbd6d?auto=format&fit=crop&w=600&q=80" alt="Točité schodiště">
+                    <div class="photo-overlay"><span>Točité schodiště</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?auto=format&fit=crop&w=600&q=80" alt="Gotická katedrála">
+                    <div class="photo-overlay"><span>Gotická katedrála</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=600&q=80" alt="Barevný minimalismus">
+                    <div class="photo-overlay"><span>Barevný minimalismus</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1493397862567-3a14d9a8016c?auto=format&fit=crop&w=600&q=80" alt="Futuristická budova">
+                    <div class="photo-overlay"><span>Futuristická budova</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Moderní loft">
+                    <div class="photo-overlay"><span>Moderní loft</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=600&q=80" alt="Evropská ulička">
+                    <div class="photo-overlay"><span>Evropská ulička</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1428360931159-e14191632140?auto=format&fit=crop&w=600&q=80" alt="Geometrické tvary">
+                    <div class="photo-overlay"><span>Geometrické tvary</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Luxusní rezidence">
+                    <div class="photo-overlay"><span>Luxusní rezidence</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522083165195-342750297f46?auto=format&fit=crop&w=600&q=80" alt="Betonový brutalismus">
+                    <div class="photo-overlay"><span>Betonový brutalismus</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1490642914619-7955a3fd483c?auto=format&fit=crop&w=600&q=80" alt="Asijský chrám">
+                    <div class="photo-overlay"><span>Asijský chrám</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=600&q=80" alt="Mostní konstrukce">
+                    <div class="photo-overlay"><span>Mostní konstrukce</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505761671935-60b3a742798e?auto=format&fit=crop&w=600&q=80" alt="Historický Londýn">
+                    <div class="photo-overlay"><span>Historický Londýn</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Moderní univerzita">
+                    <div class="photo-overlay"><span>Moderní univerzita</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=600&q=80" alt="Tradiční Kyoto">
+                    <div class="photo-overlay"><span>Tradiční Kyoto</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Všechna práva vyhrazena | Stylová Fotogalerie</p>
+    </footer>
+
+</body>
+</html>
